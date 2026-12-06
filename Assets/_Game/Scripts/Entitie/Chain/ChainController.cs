@@ -51,6 +51,8 @@ public class ChainController : MonoBehaviour
     private bool _isReelChain;
     private Vector3 _walkDirection;
     public Vector3 PlayerPullVelocity => _currentPlayerPullVelocity;
+    public float UICurrentChainLength => CalculateRoutedDistance();
+    public bool IsLengthLimitOver => _isLengthLimitOver;
 
 
 
@@ -121,11 +123,11 @@ public class ChainController : MonoBehaviour
     void FixedUpdate()
     {
         //持っている間は鎖の処理を行わない
-        if(_weightController.IsHold)
+        if (_weightController.IsHold)
         {
             return;
         }
-        
+
         UpdateWrapPoint();
         //引っ張りベクトルの決定。
         Vector3 weightPullDirection;
